@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 1.5.1 (2026-12-10)
+
+- Sécurité : le serveur tourne sur une image Node 24.24.0 et Alpine à jour (CERTFR-2026-AVI-1705, CERTFR-2026-AVI-1480).
+
 ## 1.5.0 (2026-11-25)
 
 - Une page « Mentions légales et données », liée depuis l'écran d'accueil, présente l'éditeur et l'hébergeur (TAFRAP Studio) et explique ce que deviennent le prénom, les réglages gardés dans le navigateur et la voix.
