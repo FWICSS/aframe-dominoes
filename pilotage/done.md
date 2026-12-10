@@ -7,6 +7,14 @@ Légende : `[vérifié]` constaté dans le code, git ou une sortie de commande ;
 
 Entrées reconstituées depuis l'historique git le 2026-10-18. Détail public : `CHANGELOG.md`.
 
+## 2026-12
+
+### v1.5.1 · Image Docker node:24.24.0-alpine (alertes CERTFR) · 2026-12-10
+- Réalisé : image `node:24.22.3-alpine` -> `node:24.24.0-alpine`, CI en 24.24.0 ; corrige CERTFR-2026-AVI-1705 et CERTFR-2026-AVI-1480 (Alpine 3.25.0).
+- Composants : `Dockerfile`, `.github/workflows/ci.yml`
+- Validation : `npm test` 34/34, `npm audit` 0, `docker build` réussi (Node v24.24.0, Alpine 3.25.0) le 2026-12-10
+- Preuve : commit `cf76876` [vérifié] ; déploiement [à confirmer]
+
 ## 2026-10
 
 ### Protocole WebSocket documenté · 2026-10-18

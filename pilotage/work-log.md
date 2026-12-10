@@ -5,6 +5,12 @@
 
 Légende : `[vérifié]` constaté dans le code, git ou une sortie de commande ; `[à confirmer]` repris d'un document sans preuve ; `[hypothèse]` déduction de l'agent ; `[reco]` recommandation de l'agent.
 
+## 2026-12-10 · Alertes de sécurité : image Node 24.24.0 (v1.5.1)
+- Agent : Claude Code · Worktree `aframe-dominoes-worktrees/securite-2026-12-10`, branche `fix/securite-2026-12-10` depuis `origin/master` (`eb59df5`). Alertes de admin.tafrap.fr/securite.
+- Travaux : Dockerfile `node:24.22.3-alpine` -> `node:24.24.0-alpine` (CERTFR-2026-AVI-1705) ; Alpine 3.25.0 dans l'image (CERTFR-2026-AVI-1480, Alpine 3.22 < 3.22.8) ; CI en Node 24.24.0. Commit `cf76876`. `engines` (`>=24.22.0`) laissé à Renovate (PR #35 ouverte, qui ne touche pas l'image).
+- Tests : `npm test` 34/34, `node --check` sans erreur, `npm audit` 0 ; `docker build` réussi, `node --version` v24.24.0 et `/etc/alpine-release` 3.25.0 dans l'image [vérifié].
+- Reprise : push, PR, déploiement Coolify.
+
 ## 2026-11-25 · Page de mentions légales (TASK-013, DEC-005, v1.5.0)
 - Agent : Claude Code, session vitrines · Worktree `aframe-dominoes-worktrees/mentions-legales`, branche `feat/mentions-legales` depuis `origin/master` (`3677580`).
 - Travaux : `public/mentions-legales.html` (éditeur et hébergeur TAFRAP Studio depuis `tafrap-policy`, données traitées relevées dans le code : prénom transmis par WebSocket et gardé en mémoire le temps de la partie, `localStorage` `dominoes.name` et `dominoes.mic`, `sessionStorage` `dominoes.clientId`, voix WebRTC pair à pair avec STUN Google, ni cookie ni mesure d'audience) ; lien « Mentions légales et données » sous le crédit du formulaire d'accueil (`public/index.html`, `.credit.legal` dans `style.css`) ; `test/mentions.test.js` (contenu, lien, service HTTP).
