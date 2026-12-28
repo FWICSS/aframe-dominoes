@@ -1,9 +1,16 @@
 # Work-log - Dominos VR (aframe-dominoes)
 
-> Rôle : chronologie des interventions, la plus récente en tête. Mis à jour : 2026-11-25. Prochain identifiant libre : sans objet (entrées datées).
+> Rôle : chronologie des interventions, la plus récente en tête. Mis à jour : 2026-12-28. Prochain identifiant libre : sans objet (entrées datées).
 > Voir aussi : roadmap.md · todo.md · done.md · work-log.md · pending-decision.md · decisions.md · bugs.md · quality-checklist.md
 
 Légende : `[vérifié]` constaté dans le code, git ou une sortie de commande ; `[à confirmer]` repris d'un document sans preuve ; `[hypothèse]` déduction de l'agent ; `[reco]` recommandation de l'agent.
+
+## 2026-12-28 · BUG-001, voisins qui débordent en vue ordinateur (v1.5.2)
+- Agent : Claude Code · Worktree `aframe-dominoes-worktrees/avatars-voisins`, branche `fix/avatars-voisins` depuis `origin/master` (`f000260`). Carte de l'admin TAFRAP. Checkout principal laissé tel quel (`master` en retard de 8).
+- Travaux : `public/js/view.js` (cadrage hors VR selon le format), `game.js` (`applyViewPosition`, recalage au redimensionnement, pose envoyée sans le recul), `test/view.test.js`. Commit `01559d1`.
+- Tests : `npm test` 42/42, `node --check` ; Chrome du Mac sur `localhost`, partie à 4 avec 3 bots : avant, bustes des voisins sur les bords et têtes coupées ; après, les trois voisins entiers, décor visible, coup joué au clavier de la barre « Ma main » ; pose envoyée : tête à `(0, 1.22, 0.85)`, la place [vérifié].
+- Non vérifié : portrait réel sur téléphone (couvert par le test seulement), VR (code non touché, cadrage d'origine).
+- Reprise : push, PR, déploiement Coolify, constat en production puis BUG-001 en `Fermé`.
 
 ## 2026-12-10 · Alertes de sécurité : image Node 24.24.0 (v1.5.1)
 - Agent : Claude Code · Worktree `aframe-dominoes-worktrees/securite-2026-12-10`, branche `fix/securite-2026-12-10` depuis `origin/master` (`eb59df5`). Alertes de admin.tafrap.fr/securite.
