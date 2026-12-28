@@ -106,6 +106,7 @@ npm test      # règles, disposition de la chaîne, serveur multijoueur
 | `server/bot.js` | Joueur automatique |
 | `server/index.js` | Serveur HTTP(S) + WebSocket (`/ws`) |
 | `public/js/layout.js` | Disposition en serpent de la chaîne sur la table (partagé avec les tests) |
+| `public/js/view.js` | Cadrage de la caméra hors VR selon le format de l'écran (partagé avec les tests) |
 | `public/js/game.js` | Composant A-Frame principal : rendu de la partie, animations, interactions VR |
 | `public/js/world.js`, `textures.js` | Décor et textures générées (aucune image à télécharger) |
 | `public/js/avatars.js`, `voice.js`, `net.js` | Avatars, chat vocal WebRTC, connexion au serveur |
