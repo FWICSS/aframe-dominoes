@@ -11,6 +11,7 @@
   var TX = window.DominoTextures;
   var SND = window.DominoSound;
   var Avatar = window.DominoAvatars.Avatar;
+  var V = window.DominoView;
 
   var HAND_TILT = THREE.MathUtils.degToRad(70);
   var HAND_SPACING = TILE.W + 0.006;
@@ -187,6 +188,9 @@
       this.setupHands();
       this.sceneEl.addEventListener('enter-vr', function () { self.resetView(); });
       this.sceneEl.addEventListener('exit-vr', function () { self.resetView(); });
+      // Le cadrage dépend du format de la fenêtre (BUG-001) : on ne recale que la
+      // position, pas le regard, pour ne pas tourner la tête du joueur.
+      window.addEventListener('resize', function () { self.applyViewPosition(); });
       this.placeRig(null);
       this.renderPanel();
     },
@@ -265,14 +269,25 @@
     resetView: function () {
       var inVR = this.sceneEl.is('vr-mode');
       this.syncConsole();
-      if (!inVR) {
-        this.cameraEl.object3D.position.set(0, this.myPos == null ? 1.6 : 1.22, 0);
-      }
+      this.applyViewPosition();
       var lc = this.cameraEl.components['look-controls'];
       if (lc && lc.pitchObject && !inVR) {
-        lc.pitchObject.rotation.x = this.myPos == null ? -0.55 : -0.62;
+        lc.pitchObject.rotation.x = this.view.pitch;
         lc.yawObject.rotation.y = 0;
       }
+    },
+
+    /**
+     * Place la caméra hors VR selon `DominoView.desktopView` : en paysage, un peu
+     * en retrait et plus haut que la place, pour que les voisins tiennent dans le
+     * cadre (BUG-001). En VR, rien : le casque fixe la tête, et `this.view` est
+     * remis au cadrage sans décalage pour que `sendPose` n'en retranche aucun.
+     */
+    applyViewPosition: function () {
+      var inVR = this.sceneEl.is('vr-mode');
+      var aspect = window.innerHeight > 0 ? window.innerWidth / window.innerHeight : 0;
+      this.view = V.desktopView({ seated: this.myPos != null && !inVR, aspect: inVR ? 0 : aspect });
+      if (!inVR) this.cameraEl.object3D.position.set(0, this.view.y, this.view.z);
     },
 
     // --- Réception de l'état -------------------------------------------------
@@ -1160,7 +1175,16 @@
       if (!cam) return;
       var p = new THREE.Vector3();
       var q = new THREE.Quaternion();
-      cam.getWorldPosition(p);
+      var inVR = this.sceneEl.is('vr-mode');
+      var off = this.view ? V.headOffset(this.view) : null;
+      if (!inVR && off && (off.y || off.z)) {
+        // La caméra affichée est en retrait de la place : les autres doivent voir
+        // ma tête à ma place, pas derrière ma chaise.
+        var local = this.cameraEl.object3D.position;
+        this.rigToWorld(new THREE.Vector3(local.x, local.y - off.y, local.z - off.z), p);
+      } else {
+        cam.getWorldPosition(p);
+      }
       cam.getWorldQuaternion(q);
       var msg = { t: 'pose', h: pack(p, q), l: null, r: null, g: [false, false] };
       var self = this;

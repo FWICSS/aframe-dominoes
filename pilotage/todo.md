@@ -33,7 +33,7 @@ Les numéros de ligne d'origine renvoient à `todo.md` racine au commit `dbcca15
 - Origine : todo.md ligne 38
 
 ## Bugs
-- TASK-008 · Corriger BUG-001 (avatars des voisins qui débordent en vue ordinateur) · P2 · `À faire` · Origine : todo.md ligne 22
+- TASK-008 · Corriger BUG-001 (avatars des voisins qui débordent en vue ordinateur) · P2 · `À vérifier` (corrigé le 2026-12-28, `01559d1`, branche `fix/avatars-voisins` non poussée ; reste le constat en production) · Origine : todo.md ligne 22
 
 ## Sécurité
 Rien d'identifié au 2026-10-18.

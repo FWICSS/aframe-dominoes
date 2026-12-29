@@ -1,5 +1,9 @@
 # Journal des modifications
 
+## 1.5.2 (2026-12-28)
+
+- Sur ordinateur, les joueurs de gauche et de droite ne débordent plus sur les bords de l'écran : la vue recule un peu en paysage, ils tiennent entiers dans le cadre et le décor reste visible.
+
 ## 1.5.1 (2026-12-10)
 
 - Sécurité : le serveur tourne sur une image Node 24.24.0 et Alpine à jour (CERTFR-2026-AVI-1705, CERTFR-2026-AVI-1480).
